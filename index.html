@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NouBelle | Luxury Accessories</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--maroon:#5a0b22;
+--pink:#f7d7e4;
+--gold:#d4af37;
+--cream:#fffaf5;
+--text:#2c2c2c;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Poppins,sans-serif;
+background:var(--cream);
+color:var(--text);
+}
+
+header{
+background:white;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:999;
+box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.logo{
+font-family:"Cormorant Garamond",serif;
+font-size:42px;
+font-weight:700;
+color:var(--maroon);
+}
+
+nav a{
+text-decoration:none;
+color:#333;
+margin-left:25px;
+font-size:15px;
+}
+
+.cart-icon{
+font-size:20px;
+font-weight:bold;
+cursor:pointer;
+background:white;
+padding:10px 15px;
+border-radius:30px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.hero{
+height:90vh;
+background:linear-gradient(rgba(90,11,34,.65),rgba(90,11,34,.65)),
+url('hero.jpg.jfif');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-family:"Cormorant Garamond",serif;
+font-size:72px;
+color:white;
+}
+
+.hero p{
+color:white;
+margin-top:15px;
+font-size:18px;
+}
+
+.hero-buttons{
+margin-top:30px;
+}
+
+.btn{
+display:inline-block;
+padding:14px 28px;
+border-radius:40px;
+text-decoration:none;
+margin:8px;
+font-weight:500;
+}
+
+.shop-btn{
+background:var(--gold);
+color:white;
+}
+
+.whatsapp-btn{
+background:#25D366;
+color:white;
+}
+
+.section-title{
+text-align:center;
+font-size:48px;
+font-family:"Cormorant Garamond",serif;
+margin-bottom:50px;
+color:var(--maroon);
+}
+
+.products{
+padding:100px 8%;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:320px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+text-align:center;
+}
+
+.card h3{
+font-family:"Cormorant Garamond",serif;
+font-size:28px;
+color:var(--maroon);
+}
+
+.price{
+font-size:20px;
+font-weight:600;
+margin:12px 0;
+color:var(--gold);
+}
+
+.order-btn{
+display:inline-block;
+padding:12px 22px;
+background:var(--maroon);
+color:white;
+text-decoration:none;
+border-radius:30px;
+}
+
+.cart-btn{
+background:#5a0b22;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:30px;
+cursor:pointer;
+margin:5px;
+font-size:14px;
+}
+
+.buy-btn{
+background:#25D366;
+color:white;
+padding:12px 20px;
+border-radius:30px;
+text-decoration:none;
+display:inline-block;
+margin:5px;
+font-size:14px;
+}
+
+.about{
+padding:100px 8%;
+text-align:center;
+background:#fff;
+}
+
+.about p{
+max-width:700px;
+margin:auto;
+line-height:1.8;
+}
+
+.contact{
+padding:100px 8%;
+background:var(--maroon);
+text-align:center;
+color:white;
+}
+
+.contact h2{
+font-family:"Cormorant Garamond",serif;
+font-size:48px;
+margin-bottom:20px;
+}
+
+.contact a{
+color:white;
+text-decoration:none;
+display:block;
+margin-top:10px;
+}
+
+footer{
+padding:20px;
+text-align:center;
+background:#2e0612;
+color:white;
+}
+
+.checkout-form{
+max-width:600px;
+margin:50px auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.checkout-form h2{
+margin-bottom:20px;
+color:#5a0b22;
+}
+
+.checkout-form input,
+.checkout-form textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ddd;
+border-radius:10px;
+}
+
+.place-order-btn{
+background:#5a0b22;
+color:white;
+border:none;
+padding:15px;
+width:100%;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+}
+
+.cart-box{
+position:fixed;
+top:0;
+right:-350px;
+width:350px;
+height:100%;
+background:white;
+box-shadow:-5px 0 20px rgba(0,0,0,.1);
+padding:20px;
+transition:.3s;
+overflow-y:auto;
+z-index:1000;
+}
+
+.cart-box.active{
+right:0;
+}
+
+.cart-box h2{
+color:#5a0b22;
+margin-bottom:20px;
+}
+
+#cart-items{
+margin-bottom:20px;
+}
+
+.checkout-btn{
+background:#25D366;
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+width:100%;
+font-size:16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">NouBelle</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#shop">Collection</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="cart-icon" onclick="toggleCart()">
+🛍️ <span id="cart-count">0</span>
+</div>
+
+</header>
+
+<section class="hero" id="home">
+
+<div>
+
+<h1>NouBelle</h1>
+
+<p>Luxury Korean Accessories Crafted For Modern Elegance</p>
+
+<div class="hero-buttons">
+
+<a href="#shop" class="btn shop-btn">Shop Collection</a>
+
+<a href="https://wa.me/923324498879"
+class="btn whatsapp-btn">
+Order on WhatsApp
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="products" id="shop">
+
+<h2 class="section-title">Featured Collection</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="butterfly-earrings.jpg.jpeg">
+<div class="card-content">
+<h3>Butterfly Earrings</h3>
+<div class="price">Rs. 699/-</div>
+<button class="cart-btn"
+onclick="addToCart('Butterfly Earrings',699)">
+Add To Cart
+</button>
+
+</div>
+</div>
+
+<div class="card">
+<img src="pearl-heart-earings.jpg.jpeg">
+<div class="card-content">
+<h3>Pearl Heart Earrings</h3>
+<div class="price">Rs. 500/-</div>
+<button class="cart-btn"
+onclick="addToCart('Pearl Heart Earrings',500)">
+Add To Cart
+</button>
+
+
+</div>
+</div>
+
+<div class="card">
+<img src="crystal-stud-earings.jpg.jpeg">
+<div class="card-content">
+<h3>Crystal Studs Earrings</h3>
+<div class="price">Rs. 899/-</div>
+<button class="cart-btn"
+onclick="addToCart('Crystal Studs Earrings',899)">
+Add To Cart
+</button>
+
+</div>
+</div>
+
+<div class="card">
+<img src="butterfly-long-chain.jpg.jpeg">
+<div class="card-content">
+<h3>Butterfly-Long-Chain-Earings</h3>
+<div class="price">Rs. 490/-</div>
+<button class="cart-btn"
+onclick="addToCart('Butterfly-Long-Chain-Earings',490)">
+Add To Cart
+</button>
+
+
+</div>
+</div>
+
+<div class="card">
+<img src="the-golden-ribbon-studs.jpg.jpeg">
+<div class="card-content">
+<h3>The Golden Ribbon Studs</h3>
+<div class="price">Rs. 670/-</div>
+<button class="cart-btn"
+onclick="addToCart('The Golden Ribbon Studss',670)">
+Add To Cart
+</button>
+
+
+</div>
+</div>
+
+
+<div class="card">
+<img src="the-drop-studs.jpg.jpeg">
+<div class="card-content">
+<h3>The Drop Studs</h3>
+<div class="price">Rs. 820/-</div>
+<button class="cart-btn"
+onclick="addToCart('The Drop Studss',820)">
+Add To Cart
+</button>
+
+
+</div>
+</div>
+
+<div class="card">
+<img src="flora-bloom-earings.jpg.jpeg">
+<div class="card-content">
+<h3>Flora Bloom Earings</h3>
+<div class="price">Rs. 520/-</div>
+<button class="cart-btn"
+onclick="addToCart('Flora Bloom Earings',520)">
+Add To Cart
+</button>
+
+</div>
+</div>
+
+
+<div class="card">
+<img src="peachy-plush-earings.jpg.jpeg">
+<div class="card-content">
+<h3>Peachy Plush Earings</h3>
+<div class="price">Rs. 250/-</div>
+<button class="cart-btn"
+onclick="addToCart('Peachy Plush Earings',250)">
+Add To Cart
+</button>
+
+</div>
+</div>
+
+<div class="card">
+<img src="butterfly-pins.jpg.jpeg">
+<div class="card-content">
+<h3>Metal Butterfly Hair Pins(set of two pins)</h3>
+<div class="price">Rs. 200/-</div>
+<button class="cart-btn"
+onclick="addToCart('Metal Butterfly Hair Pins(set of two pins)',200)">
+Add To Cart
+</button>
+
+</div>
+</div>
+
+
+<div class="card">
+<img src="clover-anklet.jpg.jpeg">
+<div class="card-content">
+<h3>Clover Anklet</h3>
+<div class="price">Rs. 750/-</div>
+<button class="cart-btn"
+onclick="addToCart('Clover Anklte',750)">
+Add To Cart
+</button>
+
+</div>
+</div>
+
+<div class="card">
+<img src="dainty-bloom-anklet.jpg.jpeg">
+<div class="card-content">
+<h3>Dainty Bloom Anklet</h3>
+<div class="price">Rs. 750/-</div>
+<button class="cart-btn"
+onclick="addToCart('Dainty Bloom Anklet',750)">
+Add To Cart
+</button>
+
+</div>
+</div>
+
+<div class="card">
+<img src="golden-bead.jpg.jpeg">
+<div class="card-content">
+<h3>Golden Bead Double-Layer Brecelet</h3>
+<div class="price">Rs. 350/-</div>
+<button class="cart-btn"
+onclick="addToCart('Golden Bead Double-Layer Brecelet',350)">
+Add To Cart
+</button>
+
+</div>
+</div>
+
+
+</div>
+
+</section>
+
+<section class="about" id="about">
+
+<h2 class="section-title">About NouBelle</h2>
+
+<p>
+NouBelle offers elegant Korean-inspired accessories designed for women who appreciate delicate beauty and timeless style. Our carefully selected earrings, bracelets and hair accessories add a touch of luxury to every outfit.
+</p>
+
+</section>
+
+<section class="contact" id="contact">
+
+<h2>Contact Us</h2>
+
+<p>Cash on Delivery & NayaPay Available</p>
+
+<a href="tel:03324498879">0332 4498879</a>
+
+<a href="https://instagram.com/noub_elle">@noub_elle</a>
+
+<a href="https://wa.me/923324498879">
+Order on WhatsApp
+</a>
+
+</section>
+
+<footer>
+© 2026 NouBelle. All Rights Reserved.
+</footer> 
+
+<div class="cart-box" id="cartBox">
+
+<h2>Your Cart</h2>
+
+ <div id="cart-items"></div>
+
+<button onclick="clearCart()">
+🗑️ Clear Cart
+</button>
+
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSdvxCVbiVHnr2rpAGOxFYeox9Wqs4i5mLMN7QFKu75hOcS7ag/viewform?usp=publish-editor"
+target="_blank"
+class="checkout-btn">
+Proceed to Checkout
+</a>
+<script>
+
+function placeOrder(){
+
+let name = document.getElementById("name").value;
+let phone = document.getElementById("phone").value;
+let city = document.getElementById("city").value;
+let address = document.getElementById("address").value;
+
+if(name=="" || phone=="" || city=="" || address==""){
+alert("Please fill all fields");
+return;
+}
+
+alert("Thank You For Shopping With NouBelle 💖\n\nYour Order Has Been Placed Successfully!");
+
+// Form clear
+document.getElementById("name").value="";
+document.getElementById("phone").value="";
+document.getElementById("city").value="";
+document.getElementById("address").value="";
+
+// Cart clear
+cart=[];
+document.getElementById("cart-count").innerText="0";
+document.getElementById("cart-items").innerHTML="";
+
+}
+let cart=[];
+
+function addToCart(name,price){
+
+let existingItem = cart.find(item => item.name === name);
+
+if(existingItem){
+existingItem.qty++;
+}else{
+cart.push({
+name:name,
+price:price,
+qty:1
+});
+}
+
+updateCart();
+
+}
+
+function updateCart(){
+
+document.getElementById("cart-count").innerText = cart.length;
+
+let cartItems="";
+let total=0;
+
+cart.forEach((item,index)=>{
+
+cartItems += `
+<p>
+${item.name}<br>
+Rs.${item.price} × ${item.qty}
+
+<button onclick="changeQty(${index},-1)">➖</button>
+
+<button onclick="changeQty(${index},1)">➕</button>
+
+<button onclick="removeItem(${index})">❌</button>
+</p>
+<hr>
+`;
+
+total += item.price * item.qty;
+
+});
+
+cartItems += `<h3>Total: Rs.${total}</h3>`;
+
+document.getElementById("cart-items").innerHTML = cartItems;
+
+}
+
+function changeQty(index,value){
+
+cart[index].qty += value;
+
+if(cart[index].qty <= 0){
+cart.splice(index,1);
+}
+
+updateCart();
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+updateCart();
+
+}
+function clearCart(){
+
+cart = [];
+
+document.getElementById("cart-count").innerText = "0";
+
+document.getElementById("cart-items").innerHTML =
+"<p>Your cart is empty 🛍️</p>";
+
+}
+
+function toggleCart(){
+document.getElementById("cartBox").classList.toggle("active");
+}
+</script>
+</body>
+</html>
